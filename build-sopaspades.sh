@@ -250,13 +250,23 @@ ok "All dependencies installed."
 
 # Quick spot-check: verify the most critical dev packages are present
 # dpkg -s exits 0 if the package is installed, non-zero otherwise
-for pkg in libsdl2-dev libglew-dev libopus-dev libfreetype6-dev; do
+for pkg in libsdl2-dev libglew-dev libopus-dev; do
     if dpkg -s "$pkg" &>/dev/null; then
         ok "$pkg is installed"
     else
         die "$pkg failed to install. Run: sudo apt-get install -y $pkg"
     fi
 done
+
+# Ubuntu 24.04+/Debian 12+ renamed libfreetype6-dev -> libfreetype-dev.
+# The old name may only exist as a virtual "Provides", which dpkg -s does
+# not resolve. Accept either package name for compatibility with all
+# Ubuntu/Debian releases (18.04 through 26.04 and derivatives).
+if dpkg -s libfreetype-dev &>/dev/null || dpkg -s libfreetype6-dev &>/dev/null; then
+    ok "freetype dev headers installed"
+else
+    die "libfreetype-dev / libfreetype6-dev failed to install. Run: sudo apt-get install -y libfreetype-dev"
+fi
 
 # =============================================================================
 # STEP 6 — CLONE THE SOPA SPADES SOURCE CODE

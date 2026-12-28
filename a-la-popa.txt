@@ -430,7 +430,7 @@ apt-get install -y \
 
 ok "All dependencies installed."
 
-for pkg in libsdl2-dev libglew-dev libopus-dev libfreetype6-dev; do
+for pkg in libsdl2-dev libglew-dev libopus-dev; do
     # SC2015: use if/else instead of && || to avoid die() firing on ok() failure
     if dpkg -s "$pkg" &>/dev/null; then
         ok "$pkg installed"
@@ -438,6 +438,16 @@ for pkg in libsdl2-dev libglew-dev libopus-dev libfreetype6-dev; do
         die "$pkg failed to install."
     fi
 done
+
+# Ubuntu 24.04+/Debian 12+ renamed libfreetype6-dev -> libfreetype-dev.
+# The old name may still exist as a virtual "Provides", which dpkg -s does
+# not resolve. Accept either package name for compatibility with all
+# Ubuntu/Debian releases (18.04 through 26.04 and derivatives).
+if dpkg -s libfreetype-dev &>/dev/null || dpkg -s libfreetype6-dev &>/dev/null; then
+    ok "freetype dev headers installed"
+else
+    die "libfreetype-dev / libfreetype6-dev failed to install."
+fi
 
 progress
 
@@ -598,7 +608,7 @@ echo
     runuser -u "$ACTUAL_USER" -- mkdir -p "$RESOURCES_DIR"
     info "Extracting modern_pack.zip..."
     runuser -u "$ACTUAL_USER" -- unzip -o "$MODERN_PACK" -d "$RESOURCES_DIR"
-    Ok "MODERN-PACK installed to $RESOURCES_DIR"
+    ok "MODERN-PACK installed to $RESOURCES_DIR"
 else
     info "MODERN-PACK zip not found — skipping."
     info "You can install it later manually from the repo."
