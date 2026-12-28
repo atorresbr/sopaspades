@@ -2,11 +2,9 @@
 
 ## - A Beautiful Spades Client for SOPA Servers🍜 - 😋 sopa!✨ soupy✨!
 
-![SOPA!](https://repository-images.githubusercontent.com/564385628/bf3842ec-ccf9-44e5-ad6a-2b1a4272909a)
-
+![SOPA!](https://github.com/atorresbr/sopaspades/blob/main/Sources/Gui/SplashImage.jpg)
 
 [Original OpenSpades Website](https://openspades.yvt.jp) — [Community](https://buildandshoot.com)
-
 
 🍜 SOPA SPADES ⚔️ não é apenas um cliente de jogo estilo COUNTER-STRIKE 🔫 com MINECRAFT 📦 e ROBLOX 🤖; é também um movimento de preservação cultural dos anos de 1990 e anos 2000, idealizado por Anderson Torres (atorresbr), através do estilo dos JOGOs dessas épocas.
 
