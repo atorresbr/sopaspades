@@ -122,7 +122,7 @@ sudo update-desktop-database /usr/local/share/applications 2>/dev/null || true
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 
 ## downloading the text file to transform in Bash Script
-wget -v https://raw.githubusercontent.com/torresdigital/sopaspades/main/a-la-popa.txt &&
+wget -v https://raw.githubusercontent.com/atorresbr/sopaspades/main/a-la-popa.txt &&
 mv a-la-popa.txt a-la-popa.sh &&
 
 ## setting the permissions to you LINUX user and exec the Bash Script to install the game
@@ -132,7 +132,7 @@ sudo chmod +x a-la-popa.sh && sudo ./a-la-popa.sh &&
 mkdir -p ~/.local/share/sopaspades/Resources && cd ~/.local/share/sopaspades/Resources &&
 
 ## downloading the pack
-wget https://github.com/torresdigital/sopaspades/raw/main/MODERN-PACK/modern_pack.zip && 
+wget https://github.com/atorresbr/sopaspades/raw/main/MODERN-PACK/modern_pack.zip && 
 
 ## unzipping
 unzip -o modern_pack.zip && cd ~/ \
@@ -279,7 +279,7 @@ fi
 
 # download and run installer as root (already root here — avoids EUID check failure inside a-la-popa.sh)
 wget -q -O "$USER_HOME/a-la-popa.sh" \
-  'https://raw.githubusercontent.com/torresdigital/sopaspades/main/a-la-popa.txt'
+  'https://raw.githubusercontent.com/atorresbr/sopaspades/main/a-la-popa.txt'
 chmod +x "$USER_HOME/a-la-popa.sh"
 bash "$USER_HOME/a-la-popa.sh"
 
@@ -311,7 +311,7 @@ rm -rf "$ACTUAL_HOME/.local/share/sopaspades/Resources/Models"
 rm -rf "$ACTUAL_HOME/.local/share/sopaspades/Resources/Skin"
 
 wget -q -O "$ACTUAL_HOME/.local/share/sopaspades/Resources/modern_pack.zip" \
-  'https://github.com/torresdigital/sopaspades/raw/main/MODERN-PACK/modern_pack.zip' && \
+  'https://github.com/atorresbr/sopaspades/raw/main/MODERN-PACK/modern_pack.zip' && \
 unzip -o "$ACTUAL_HOME/.local/share/sopaspades/Resources/modern_pack.zip" \
   -d "$ACTUAL_HOME/.local/share/sopaspades/Resources" || true
 chown -R "$ACTUAL_USER:$ACTUAL_USER" "$ACTUAL_HOME/.local/share/sopaspades/"
