@@ -1,0 +1,32 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/Sources",
+                "${workspaceFolder}/sopaspades.mk",
+                "/usr/include/SDL2",
+                "/usr/include/freetype2",
+                "/usr/include/opus",
+                "/usr/include/x86_64-linux-gnu",
+                "/usr/include",
+                "/usr/local/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c17",
+            "cppStandard": "gnu++11",
+            "intelliSenseMode": "linux-gcc-x64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}",
+                    "/usr/include/SDL2",
+                    "/usr/include/freetype2",
+                    "/usr/include/opus"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}
